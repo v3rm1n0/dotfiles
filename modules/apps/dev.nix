@@ -10,8 +10,8 @@ _: {
       defaultPackages = [
         #--- Tools ---#
         pkgs.devenv
-        pkgs.nix-output-monitor
         pkgs.python3
+        pkgs.rom
         pkgs.secretspec
       ];
     in
