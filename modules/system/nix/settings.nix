@@ -1,6 +1,8 @@
 _: {
   flake.modules.nixos.default = {
     nix.settings = {
+      cores = 8;
+      max-jobs = 2;
       experimental-features = [
         "nix-command"
         "flakes"
@@ -28,5 +30,6 @@ _: {
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       ];
     };
+    nix.daemonCPUSchedPolicy = "batch";
   };
 }

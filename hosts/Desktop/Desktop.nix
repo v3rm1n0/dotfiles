@@ -44,7 +44,7 @@ _: {
             pkgs.edhm-ui
             pkgs.stoat-desktop
           ];
-          xtool.enable = false;
+          xtool.enable = true;
         };
         services.minecraft.client.enable = true;
         hardware = {
