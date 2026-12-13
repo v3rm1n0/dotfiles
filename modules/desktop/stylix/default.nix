@@ -33,14 +33,14 @@
             name = "Noto Color Emoji";
           };
           monospace = {
-            package = pkgs.maple-mono.NF;
-            name = "Maple Mono NF";
+            package = pkgs.nerd-fonts._0xproto;
+            name = "0xProto Nerd Font";
           };
           sansSerif = {
             package = pkgs.geist-font;
             name = "Geist";
           };
-          serif = config.stylix.fonts.sansSerif;
+          serif = config.stylix.fonts.monospace;
           sizes = {
             applications = 12;
             desktop = 10;

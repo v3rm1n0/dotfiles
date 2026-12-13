@@ -20,6 +20,7 @@ _: {
             cursor-style = "block";
             cursor-style-blink = false;
             shell-integration = "detect";
+            font-family = config.stylix.fonts.monospace.name;
             font-size = 10;
             background = "#${colors.base00}";
             foreground = "#${colors.base05}";

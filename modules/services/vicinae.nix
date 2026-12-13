@@ -20,7 +20,7 @@ _: {
             generator = lib.generators.toJSON { };
             value = {
               favicon_service = "twenty";
-              font.normal.normal = "Geist";
+              font.normal.normal = config.stylix.fonts.sansSerif.name;
               theme.dark = {
                 name = "gruvbox-dark";
                 icon_theme = "default";
