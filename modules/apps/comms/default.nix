@@ -21,7 +21,7 @@
             inputs.sable-next.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
             signal-desktop
             simplex-chat-desktop
-            teamspeak6-client
+            #teamspeak6-client
             tutanota-desktop
             zoom-us
           ];

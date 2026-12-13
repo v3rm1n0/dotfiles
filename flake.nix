@@ -42,10 +42,6 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    wazuh-agent-nixos = {
-      url = "git+https://github.com/nealfennimore/wazuh-agent-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     wrappers = {
       url = "github:Lassulus/wrappers";
       inputs.nixpkgs.follows = "nixpkgs";
