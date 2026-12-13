@@ -27,7 +27,20 @@
         };
         boot.tmp.cleanOnBoot = true;
 
-        services.bootvine.enable = true;
+        stylix.targets.kmscon.fonts.enable = false;
+        services = {
+          bootvine = {
+            enable = true;
+            kmscon.enable = true;
+          };
+          kmscon = {
+            useXkbConfig = true;
+            config = {
+              font-name = config.stylix.fonts.monospace.name;
+              font-size = 16;
+            };
+          };
+        };
       };
     };
 }
