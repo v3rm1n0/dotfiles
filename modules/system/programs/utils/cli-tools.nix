@@ -12,6 +12,7 @@ _: {
         glow
         nixd
         nixfmt
+        sops
         statix
         tirith
         unzip

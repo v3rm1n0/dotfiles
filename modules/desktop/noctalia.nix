@@ -24,6 +24,15 @@
       };
 
       config = lib.mkIf cfg.enable {
+        sops.secrets."noctalia/location".sopsFile = ../../secrets/noctaliaLocation.yaml;
+        sops.templates."noctalia-location.toml" = {
+          owner = username;
+          content = ''
+            [location]
+            address = "${config.sops.placeholder."noctalia/location"}"
+          '';
+        };
+
         hjem.extraModules = [ inputs.noctalia.hjemModules.default ];
 
         hjem.users.${username}.programs.noctalia = {
@@ -31,7 +40,7 @@
           settings = {
             accessibility.ui_scale = 0.9;
             shell.shadow.direction = "up_right";
-            location.address = "Viersen, Germany";
+            include.files = [ config.sops.templates."noctalia-location.toml".path ];
 
             theme = {
               mode = "dark";

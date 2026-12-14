@@ -9,6 +9,7 @@
           apparmor.enable = lib.mkDefault true;
           encryption.passwords.enable = lib.mkDefault true;
           gnupg.enable = lib.mkDefault true;
+          sops.enable = lib.mkDefault true;
           ssh.enable = lib.mkDefault true;
           vpn.enable = lib.mkDefault true;
         };
