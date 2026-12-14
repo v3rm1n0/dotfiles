@@ -18,6 +18,7 @@
           packages = with pkgs; [
             gajim
             profanity
+            protonmail-desktop
             inputs.sable-next.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
             signal-desktop
             simplex-chat-desktop

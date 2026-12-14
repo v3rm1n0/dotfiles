@@ -11,7 +11,7 @@ _: {
       boot.kernelPackages = pkgs.linuxPackages_zen;
 
       userOptions = {
-        browser = pkgs.brave-origin.pname;
+        browser = pkgs.librewolf.pname;
         colorScheme = "gruvbox-dark-hard";
         dots = "/home/${config.userOptions.username}/dotfiles";
         hostName = "Desktop";
