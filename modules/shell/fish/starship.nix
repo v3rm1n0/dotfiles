@@ -6,10 +6,9 @@
       packages.starship = inputs.wrapper-modules.wrappers.starship.wrap {
         inherit pkgs;
         package = pkgs.starship;
-        runtimePkgs = [ pkgs.jj-starship ];
         #preset = [ "pure-preset" ];
         settings = {
-          format = "[╭─](242)$os$directory$git_branch$git_status\${custom.jj}$fill$status$cmd_duration$jobs$direnv$nix_shell\n[╰─](242) $character";
+          format = "[╭─](242)$os$directory$git_branch$git_status$fill$status$cmd_duration$jobs$direnv$nix_shell\n[╰─](242) $character";
           add_newline = false;
 
           os = {
@@ -31,12 +30,6 @@
             truncate_to_repo = true;
             fish_style_pwd_dir_length = 1;
             truncation_symbol = "…/";
-          };
-
-          custom.jj = {
-            format = "$output ";
-            when = "jj-starship detect";
-            shell = [ "jj-starship" ];
           };
 
           git_branch = {

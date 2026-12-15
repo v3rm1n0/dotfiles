@@ -29,7 +29,6 @@
             fzf-fish
           ]
           ++ [
-            pkgs.jj-starship
             pkgs.fzf
           ];
 
