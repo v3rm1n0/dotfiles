@@ -14,6 +14,7 @@ _: {
       hjem.users.${username}.files.".ripgreprc".text = ''
         --glob=!.git/*
         --glob=!flake.lock
+        --glob=!*.svg
       '';
     };
 }
