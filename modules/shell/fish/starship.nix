@@ -45,7 +45,7 @@
             style = "bold 76";
             truncation_length = 32;
             truncation_symbol = "…";
-            disabled = true;
+            disabled = false;
           };
 
           git_status = {
@@ -61,7 +61,7 @@
             ahead = " [⇡$count](76)";
             behind = " [⇣$count](76)";
             diverged = " [⇣$behind_count⇡$ahead_count](76)";
-            disabled = true;
+            disabled = false;
           };
 
           character = {
