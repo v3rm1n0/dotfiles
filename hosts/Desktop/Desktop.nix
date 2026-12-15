@@ -3,12 +3,35 @@ _: {
     { config, pkgs, ... }:
     {
       boot.initrd = {
+        includeDefaultModules = false;
+        luks.cryptoModules = [
+          "aes"
+          "cbc"
+          "xts"
+          "sha256"
+          "sha512"
+          "af_alg"
+          "algif_skcipher"
+        ];
         availableKernelModules = [
           "usb_storage"
+          "hid_generic"
         ];
       };
 
-      boot.kernelPackages = pkgs.linuxPackages_zen;
+      boot.kernelPackages = pkgs.linuxPackagesFor (
+        pkgs.linuxManualConfig {
+          inherit (pkgs.linux_zen)
+            src
+            version
+            modDirVersion
+            kernelPatches
+            ;
+          configfile = ./kernel.config;
+          allowImportFromDerivation = true;
+          features.ia32Emulation = true;
+        }
+      );
 
       userOptions = {
         browser = pkgs.librewolf.pname;
