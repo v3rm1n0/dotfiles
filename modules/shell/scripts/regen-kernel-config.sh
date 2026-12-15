@@ -19,7 +19,7 @@ extra_modules=(
 # localmodconfig drops these because nothing of them is loaded (the NET_* ones
 # are used by libvirt for the default network bandwidth shaping)
 extra_options=(EXT4_FS XFS_FS USB_IPHETH INPUT_UINPUT
-  NET_SCH_HTB NET_SCH_INGRESS NET_CLS_U32 NET_CLS_FW)
+  NET_SCH_HTB NET_SCH_INGRESS NET_CLS_U32 NET_CLS_FW NET_ACT_CSUM)
 
 work=$(mktemp -d)
 trap 'chmod -R u+w "$work"; rm -rf "$work"' EXIT
