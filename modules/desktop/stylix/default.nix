@@ -19,6 +19,7 @@
 
       config.stylix = lib.mkIf config.mods.desktop.stylix.enable {
         enable = true;
+        enableReleaseChecks = false;
         base16Scheme = "${pkgs.base16-schemes}/share/themes/${colorScheme}.yaml";
 
         cursor = {
