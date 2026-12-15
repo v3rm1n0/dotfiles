@@ -16,10 +16,12 @@ extra_modules=(
   nf_conntrack_netlink xt_addrtype xt_comment xt_conntrack xt_mark
   xt_MASQUERADE vfio_pci btrfs nbd xpad ip_tables ip6_tables
 )
-# localmodconfig drops these because nothing of them is loaded (the NET_* ones
-# are used by libvirt for the default network bandwidth shaping)
-extra_options=(EXT4_FS XFS_FS USB_IPHETH INPUT_UINPUT
-  NET_SCH_HTB NET_SCH_INGRESS NET_CLS_U32 NET_CLS_FW NET_ACT_CSUM)
+# localmodconfig drops these because nothing of them is loaded
+extra_options=(EXT4_FS XFS_FS USB_IPHETH INPUT_UINPUT)
+
+# Whole families kept as modules: libvirt, docker and firewalls load tc and
+# netfilter pieces on demand, so a module list never covers them
+keep_families='NET_SCH|NET_CLS|NET_ACT|NFT|NF_TABLES|NF_CONNTRACK|NF_NAT|NF_REJECT|NETFILTER_XT|IP_NF|IP6_NF|BRIDGE_NF|BRIDGE'
 
 work=$(mktemp -d)
 trap 'chmod -R u+w "$work"; rm -rf "$work"' EXIT
@@ -46,6 +48,9 @@ chmod +x scripts/*
 nix-shell -p gcc gnumake flex bison bc perl openssl elfutils pkg-config ncurses python3 --run '
   yes "" | make LSMOD="'"$work"'/lsmod.txt" localmodconfig >/dev/null || true
   for o in '"${extra_options[*]}"'; do ./scripts/config --module "$o"; done
+  for o in $(sed -nE "s/^# CONFIG_(('"$keep_families"')_[A-Z0-9_]*) is not set/\1/p" .config); do
+    ./scripts/config --module "$o"
+  done
   make olddefconfig >/dev/null
 '
 
