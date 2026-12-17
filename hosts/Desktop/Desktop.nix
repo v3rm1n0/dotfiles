@@ -81,7 +81,8 @@ _: {
       };
 
       mods.desktop = {
-        hypr.enable = true;
+        hypr.enable = false;
+        sway.enable = true;
         monitors = [
           {
             name = "DP-1";

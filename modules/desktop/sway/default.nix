@@ -57,7 +57,7 @@
 
       windowRules = lib.flatten [
         (ws2 "^(teamspeak-client)")
-        (ws2 "^(equibop)$")
+        (ws2 "^(discord)$")
         (ws2 "^(spotify)")
         (map (r: "${r} workspace number 8") (byClass "^(steam)" "assign"))
         "for_window [title=\"^(flameshot)$\"] floating enable, sticky enable"
@@ -100,7 +100,7 @@
           "exec_always autotiling-rs"
 
           "exec noctalia"
-          "exec equibop"
+          "exec discord"
           primaryWorkspaces
 
           "bindsym $mod+t exec ghostty"
