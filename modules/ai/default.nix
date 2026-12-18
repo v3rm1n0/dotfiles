@@ -35,6 +35,7 @@ _: {
     {
       options.mods.apps.ai = {
         enable = lib.mkEnableOption "Enables ai module";
+        omniroute.enable = lib.mkEnableOption "Enables the omniroute service and package";
       };
 
       config = lib.mkIf cfg.enable (
@@ -45,17 +46,8 @@ _: {
               package = pkgs.ollama-cuda;
             };
 
-            services.omniroute = {
-              enable = true;
-              package = omniroute;
-              settings = {
-                HOSTNAME = "127.0.0.1";
-              };
-            };
-
             hjem.users.${username} = {
               packages = [
-                config.services.omniroute.package
                 pkgs.jq
                 pkgs.sox
                 pkgs.claude-code
@@ -96,6 +88,18 @@ _: {
               };
             };
           }
+
+          (lib.mkIf cfg.omniroute.enable {
+            services.omniroute = {
+              enable = true;
+              package = omniroute;
+              settings = {
+                HOSTNAME = "127.0.0.1";
+              };
+            };
+
+            hjem.users.${username}.packages = [ config.services.omniroute.package ];
+          })
         ]
       );
     };

@@ -45,7 +45,10 @@ _: {
       mods = {
         boot.windowsBoot.enable = true;
         apps = {
-          ai.enable = true;
+          ai = {
+            enable = true;
+            omniroute.enable = true;
+          };
           browsing = {
             chromium = {
               enable = true;
