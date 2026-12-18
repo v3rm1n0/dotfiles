@@ -2,6 +2,11 @@ _: {
   flake.modules.nixos."host/Laptop" =
     { config, pkgs, ... }:
     {
+      nix.settings = {
+        cores = 4;
+        max-jobs = 1;
+      };
+
       boot.kernelPackages = pkgs.linuxPackages_zen;
 
       services.logind.settings.Login.HandleLidSwitch = "ignore";

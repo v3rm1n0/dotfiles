@@ -2,6 +2,11 @@ _: {
   flake.modules.nixos."host/Desktop" =
     { config, pkgs, ... }:
     {
+      nix.settings = {
+        cores = 8;
+        max-jobs = 2;
+      };
+
       boot.initrd = {
         includeDefaultModules = false;
         luks.cryptoModules = [
