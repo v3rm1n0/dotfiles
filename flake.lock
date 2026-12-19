@@ -928,6 +928,22 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs-teamspeak": {
+      "locked": {
+        "lastModified": 1797555605,
+        "narHash": "sha256-KnGCNv2oBahpVuhwFJ/8FORvMI2STgL2vdFVs8x9Jp4=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "14cf7356a778be1a8aa3896616a3ae903e501195",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "refs/pull/601375/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796840808,
@@ -1079,6 +1095,7 @@
         "nix-minecraft": "nix-minecraft",
         "nixcord": "nixcord",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-teamspeak": "nixpkgs-teamspeak",
         "noctalia": "noctalia",
         "pergament": "pergament",
         "prismlauncher": "prismlauncher",
