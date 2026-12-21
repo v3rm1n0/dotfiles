@@ -46,7 +46,8 @@ _: {
       };
 
       mods.desktop = {
-        hypr.enable = true;
+        hypr.enable = false;
+        sway.enable = true;
         noctalia.withBattery = true;
         monitors = [
           {
