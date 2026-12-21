@@ -24,19 +24,7 @@ _: {
         ];
       };
 
-      boot.kernelPackages = pkgs.linuxPackagesFor (
-        pkgs.linuxManualConfig {
-          inherit (pkgs.linux_zen)
-            src
-            version
-            modDirVersion
-            kernelPatches
-            ;
-          configfile = ./kernel.config;
-          allowImportFromDerivation = true;
-          features.ia32Emulation = true;
-        }
-      );
+      boot.kernelPackages = pkgs.linuxPackages_zen;
 
       userOptions = {
         browser = pkgs.librewolf.pname;
