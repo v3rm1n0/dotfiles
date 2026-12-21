@@ -14,7 +14,6 @@ _: {
         nixfmt
         sops
         statix
-        tirith
         unzip
         zathura
         zoxide

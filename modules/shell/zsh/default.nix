@@ -45,7 +45,6 @@
             ZSH_AUTOSUGGEST_STRATEGY=(completion history)
             source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-            eval "$(tirith init --shell zsh)"
             eval "$(zoxide init --cmd cd zsh)"
             source <(fzf --zsh)
 
