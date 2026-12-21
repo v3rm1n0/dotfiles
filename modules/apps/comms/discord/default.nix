@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.nixos.default =
-    { config, lib, ... }:
+    { config, lib, pkgs, ... }:
     let
       inherit (config.userOptions) username;
     in
@@ -14,12 +14,15 @@
           user = username;
           homeDirectory = "/home/${username}";
           discord = {
-            enable = lib.mkDefault true;
-            equicord.enable = true;
+            phoenix = {
+              enable = true;
+              clientMod = "equicord";
+              package = inputs.nixcord.packages.${pkgs.stdenv.hostPlatform.system}.discord-phoenix-stable;
+            };
           };
           equibop.enable = lib.mkDefault false;
           config = {
-            plugins = {
+            plugins.equicordPhoenix = {
               betterFolders = {
                 enable = true;
                 closeOthers = true;
